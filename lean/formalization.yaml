@@ -1,0 +1,164 @@
+version: v0.4
+project:
+  name: Unconditional stopped binary-tree, planar Schur, and Chang-Wilson-Wolff core for Stein's cone multiplier conjecture
+  description: >-
+    The compared statement uses only Mathlib definitions, zero custom
+    definitions, zero custom interface structures, and zero custom axioms, and
+    its proof uses zero custom axioms and imports only Mathlib together with
+    ConeMultiplier.StoppedTreePoly, ConeMultiplier.PlanarSchur, and
+    ConeMultiplier.CWWSupermartingale (backed by ConeMultiplier.Core and
+    ConeMultiplier.StoppedBinaryTree, with zero conditional interfaces). Lean
+    proves the stopped inorder binary-tree multilinear polynomial construction
+    h : Fin N -> MvPolynomial (Fin N) R (N = 2^m - 1) with ancestor-first
+    ordering ord, uniform [-1, 1]^N envelope |sum_j h_j(s)| <= B, and exact
+    2^{N-m} fiber-lifted Kolmogorov stopping bound bad.card * B^2 <= m * 2^N
+    for the inorder prefix peak >= m/3 over all 2^N fair sign vectors
+    (Section 5.1, Lemma 5.1 & Proposition 5.2); the planar AA* averaging Schur
+    kernel small-slope bound, uniform piecewise radial majorant, and
+    40 log(2 + L) row integral (Section 2.2, Lemma 2.1); and the binary-tree
+    Chang-Wilson-Wolff sub-Gaussian good-lambda inequalities
+    <= 2 exp(-1 / (8 eps^2)) * 2^n together with the resulting
+    sqrt(log(2 + H0)) L^p norm absorption bound (Section 3.2, Lemma 3.2,
+    Eq. (3.4)). External harmonic-analysis inputs (Euclidean wave local
+    smoothing, Fefferman-Stein vector maximal inequality, Marcinkiewicz
+    product Littlewood-Paley theory, Schwartz Fourier realization on R^{n+1},
+    stationary phase on S^{n-1}, and full L^p(R^{n+1}) operator bounds of
+    Theorems 1.1-1.4) remain outside the comparison.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.FA]
+  msc2020: [42B15, 42B25, 60G42]
+sources:
+- title: "Stein's (1979) Cone Multiplier Conjecture Is True in Every Dimension"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25188787
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25188787
+  relationship: formalizes
+  note: >-
+    Public v1.03 TeX (commit 6ae8fd42045bf76bfba36e812184c639db95f19b),
+    Section 2.2 (Lemma 2.1, lines 379-400), Section 3.2 (Lemma 3.2 and
+    Eq. (3.4), lines 525-548), and Section 5.1 (Lemma 5.1 and Proposition 5.2,
+    lines 754-796).
+- title: Some weighted norm inequalities concerning the schrödinger operators
+  authors: [S. Y. A. Chang, J. M. Wilson, T. H. Wolff]
+  id: 10.1007/BF02567411
+  type: paper
+  location: https://doi.org/10.1007/BF02567411
+  relationship: background
+  note: Classical Chang-Wilson-Wolff sub-Gaussian martingale good-lambda framework used in Section 3.2.
+- title: On maximal functions for Mikhlin–Hörmander multipliers
+  authors: [Loukas Grafakos, Petr Honzík, Andreas Seeger]
+  id: 10.1016/j.aim.2005.05.010
+  type: paper
+  location: https://doi.org/10.1016/j.aim.2005.05.010
+  relationship: background
+  note: Logarithmic maximal multiplier bound via Chang-Wilson-Wolff good-lambda absorption (Section 3.2).
+- title: "A sharp square function estimate for the cone in $\\mathbb{R}^3$"
+  authors: [Larry Guth, Hong Wang, Ruixiang Zhang]
+  id: 10.4007/annals.2020.192.2.6
+  type: paper
+  location: https://doi.org/10.4007/annals.2020.192.2.6
+  relationship: background
+  note: Sharp cone square function and local smoothing background in R^3.
+- title: A local smoothing estimate in higher dimensions
+  authors: [Izabella Łaba, Thomas Wolff]
+  id: 10.1007/BF02786576
+  type: paper
+  location: https://doi.org/10.1007/BF02786576
+  relationship: background
+  note: Higher-dimensional wave local smoothing background.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  kernel_replay_script: scripts/kernel_replay.sh
+summary:
+  title: Unconditional stopped binary-tree multilinear polynomials, planar Schur kernel, and Chang-Wilson-Wolff good-lambda core
+  abstract: >-
+    Lean proves the stopped inorder binary-tree multilinear polynomial
+    construction with ancestor-first triangularity, uniform [-1, 1]^N bound
+    <= B, and exact 2^{N-m} fiber-lifted Kolmogorov stopping bound for inorder
+    prefix peaks >= m/3, the planar AA* averaging Schur kernel majorant and
+    40 log(2 + L) row integral, and the binary-tree Chang-Wilson-Wolff
+    sub-Gaussian good-lambda inequality with direct sqrt(log(2 + H0)) L^p
+    absorption, using zero custom definitions and zero custom axioms.
+status:
+  completeness: partial
+  scope: >-
+    ConeMultiplierTarget.cone_multiplier_stopped_tree_planar_schur_and_cww
+    alone is compared. Zero custom definitions, zero custom interface
+    structures, and zero custom axioms are used. RegistryChallenge imports only
+    Mathlib and contains one intentional comparison placeholder.
+    RegistrySolution imports Mathlib together with the unconditional modules
+    ConeMultiplier.StoppedTreePoly, ConeMultiplier.PlanarSchur, and
+    ConeMultiplier.CWWSupermartingale (backed by ConeMultiplier.Core and
+    ConeMultiplier.StoppedBinaryTree), with zero open proofs and zero custom
+    axioms.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction Google Gemini authored, proved, and packaged
+      the standalone ConeMultiplierTarget formalization and its unconditional
+      ConeMultiplier proof modules. Separate Google Gemini and OpenAI Codex
+      sessions independently reviewed the statement, scope, and package and
+      verified the proofs. No human review is claimed.
+fidelity:
+  divergences: >-
+    The formalization establishes the three unconditional pure-Mathlib core
+    engines of Sections 2.2, 3.2, and 5.1 (Lemmas 2.1, 3.2, and 5.1 and
+    Proposition 5.2) verbatim with zero custom definitions. External
+    harmonic-analysis inputs (Euclidean wave local smoothing, Fefferman-Stein
+    vector maximal inequality, Marcinkiewicz product Littlewood-Paley theory,
+    Schwartz Fourier realization on R^{n+1}, stationary phase on S^{n-1}, and
+    the full L^p(R^{n+1}) operator conclusions of Theorems 1.1-1.4) remain
+    outside the comparison.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Google Gemini
+  - OpenAI Codex
+  notes: >-
+    Independent sessions checked all three parts of
+    ConeMultiplierTarget.cone_multiplier_stopped_tree_planar_schur_and_cww
+    across edge cases (m = 1, B = 1, n = 0, L = 1, b = 0) and verified exact
+    scope and printed equation numbering against public v1.03.
+alignment:
+  namespace: ConeMultiplierTarget
+  statements:
+  - source: >-
+      (1) Stopped inorder binary-tree multilinear polynomials
+      h : Fin N -> MvPolynomial (Fin N) R (N = 2^m - 1) with ancestor-first
+      ordering ord, uniform [-1, 1]^N envelope |sum_j h_j(s)| <= B, and exact
+      2^{N-m} fiber-lifted Kolmogorov stopping bound bad.card * B^2 <= m * 2^N
+      for inorder prefix peak >= m/3 (Section 5.1, Lemma 5.1 & Proposition 5.2).
+      (2) Planar AA* averaging Schur kernel small-slope bound, uniform
+      piecewise radial majorant, and 40 log(2 + L) row integral (Section 2.2,
+      Lemma 2.1). (3) Chang-Wilson-Wolff binary-tree sub-Gaussian good-lambda
+      inequalities <= 2 exp(-1/(8 eps^2)) * 2^n and direct sqrt(log(2 + H0))
+      L^p norm absorption (Section 3.2, Lemma 3.2, Eq. (3.4)).
+    lean: ConeMultiplierTarget.cone_multiplier_stopped_tree_planar_schur_and_cww
+    module: RegistryChallenge
+    status: proved

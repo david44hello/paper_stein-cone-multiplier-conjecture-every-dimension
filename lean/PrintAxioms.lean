@@ -1,0 +1,13 @@
+-- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+module
+
+public import ConeMultiplier
+public import RegistrySolution
+
+#print axioms ConeMultiplierTarget.cone_multiplier_stopped_tree_planar_schur_and_cww
+#print axioms ConeMultiplier.stopped_binary_tree_mvpolynomial_and_kolmogorov
+#print axioms ConeMultiplier.stopped_binary_tree_uniform_bound_and_inorder_peak
+#print axioms ConeMultiplier.kolmogorov_stopping_bound_and_aperture_pigeonhole
+#print axioms ConeMultiplier.planar_schur_kernel_pointwise_and_row_bound
+#print axioms ConeMultiplier.cww_subgaussian_supermartingale_good_lambda
+#print axioms ConeMultiplier.cww_lp_absorption_and_haar_decay
