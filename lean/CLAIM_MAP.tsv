@@ -1,0 +1,31 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1, sufficiency: Stein's conjecture	Section 1.2	ConeMultiplier.theorem_1_1_sufficiency	PROVED	The norm of the extension is one number C for all apertures.	yes
+Theorem 1.1, necessity	Section 1.2	ConeMultiplier.theorem_1_1_necessity	PROVED	No bound for Schwartz functions, so there is no bounded extension.	yes
+Theorem 1.2, the aperture-entropy law	Section 1.2	ConeMultiplier.theorem_1_2_law	PROVED	The norms are least constants for Schwartz functions, as in print. For D(E) = infinity all four numbers are infinite.	yes
+Theorem 1.2, in particular: bounded if and only if D(E) is finite	Section 1.2	ConeMultiplier.theorem_1_2_bounded_iff	PROVED	For the strong and for the weak bound.	yes
+Theorem 1.2, extension to L^p for finite D(E)	Section 1.2	ConeMultiplier.theorem_1_2_extension	PROVED	One family of representatives, continuous in the aperture at almost every point, serves for all sets E.	yes
+M_E f is measurable for Schwartz functions	Section 1.2	ConeMultiplier.maxOp_measurable	PROVED	For every order >= 0 and every set E.	yes
+The supremum of the continuous representatives is measurable	Section 1.2	ConeMultiplier.canonicalFamily_measurable	PROVED	Up to a set of measure zero, for every set E, also if D(E) is infinite.	yes
+Theorem 1.2, sharpness of the threshold on compact intervals and on slabs	Section 1.2	ConeMultiplier.theorem_1_2_sharp	PROVED	It covers p = 2 with order 0. The statement for inputs in a slab implies the one for all inputs.	yes
+Theorem 1.3, the operator P_slab on Schwartz functions	Section 1.2	ConeMultiplier.existsUnique_slabProjection	PROVED	It exists and is unique for every Schwartz symbol in the temporal frequency.	yes
+Theorem 1.3, the maximal bound over all apertures	Section 1.2	ConeMultiplier.theorem_1_3_bound	PROVED	The constant depends on n, p, the order, c_1 and c_2 only. The symbol may be complex.	yes
+Theorem 1.3, convergence almost everywhere	Section 1.2	ConeMultiplier.theorem_1_3_convergence	PROVED	For every family of representatives that is continuous in the aperture. It exists by theorem_1_2_extension.	yes
+Proposition 5.2, the lower bound for every order > 0 and every p >= 1	Section 5	ConeMultiplier.proposition_5_2	PROVED		yes
+Theorem 1.4, simultaneous divergence almost everywhere	Section 1.2	ConeMultiplier.theorem_1_4	PROVED	The function T_a f is the continuous representative of the image of f under the multiplier on L^2.	yes
+Theorem 1.4, Conjecture 1 of Chen, He, Li and Yan: the part on convergence is false	Section 1.2	ConeMultiplier.conjecture_1_convergence_false	PROVED	One function for all p and all orders > 0.	yes
+Theorem 1.4, Conjecture 1 of Chen, He, Li and Yan: the part on boundedness is false	Section 1.2	ConeMultiplier.conjecture_1_boundedness_false	PROVED	For p >= 1 and every order > 0, also into weak L^p.	yes
+Theorem 6.1, Theorem 1.4 with a dominating Schwartz function	Section 6	ConeMultiplier.theorem_6_1	PROVED	One function eta serves for all sequences of apertures. Its Fourier transform has compact support.	
+After Theorem 1.2: the lower bound is proved on one cube with inputs dominated by one function	Sections 1.2 and 5	ConeMultiplier.proposition_5_2_local	PROVED	The function eta does not depend on p, the order or E.	
+Proposition A.1, one aperture	Appendix A	ConeMultiplier.proposition_A_1	PROVED		
+Proof of Proposition A.1, one aperture and inputs with temporal frequencies in a slab	Appendix A	ConeMultiplier.proposition_A_1_slab	PROVED		
+Proposition A.2, the strong bound	Appendix A	ConeMultiplier.proposition_A_2	PROVED	It covers p = 2 with order 0.	
+Proposition A.2, the weak bound	Appendix A	ConeMultiplier.proposition_A_2_weak	PROVED		
+Lemma 3.2, a maximum of sums over temporal frequency bands	Section 3	ConeMultiplier.temporal_max	PROVED	For Schwartz functions with values in the complex numbers.	
+C. Fefferman's theorem on the multiplier of the ball (1971), cited in Section 1.1 and Appendix A	Appendix A	ConeMultiplier.ballMultiplierTheorem	PROVED		
+Local smoothing for the wave equation in all dimensions, cited in Section 1.1	Section 2	OAI.Analysis.Fourier.LocalSmoothing.euclidean_local_smoothing	PROVED	Proved in the public library openai/math. Its files are in the folder OAI. No compared theorem has it as a hypothesis. Steps such as shell_lp take it as a hypothesis, and MainTheorems.lean puts in the proof.	
+Lemma 2.1, the maximal lemma in the plane	Section 2	ConeMultiplier.planar_estimate	OTHER FORM	The library proves the estimate for averages of positive functions against a fixed decaying kernel, for finite sets of apertures. The lemma itself has no statement of its own.	
+Lemma 5.1, the finite block	Section 5	ConeMultiplier.finite_block	OTHER FORM	For a positive function eta and any set Q. The constant C_I is replaced by max(1, lambda_1), which is larger, so the lower bound is a little weaker. That the Fourier support of F is compact is not said.	
+Lemma 2.2, one shell for p >= 2	Section 2	ConeMultiplier.shell_lp	OTHER FORM	It takes local smoothing as a hypothesis, which is proved in the folder OAI. For one frequency scale and a finite set of apertures, uniformly in this set. The logarithmic form at p = 2 has no statement of its own.	
+Table 1 and Figures 1 and 2	Sections 1 and 5		NOT FORMALIZED	Summaries and pictures of the theorems, and numerical curves.	
+Lemmas 2.3 and 3.1, vector valued bounds	Sections 2 and 3		NOT FORMALIZED	The proofs use other forms of these bounds. They have no statement of their own.	
+Section 7, discussion and open questions	Section 7		NOT FORMALIZED	No theorem is stated there.	

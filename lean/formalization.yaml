@@ -1,0 +1,201 @@
+version: v0.4
+project:
+  name: >-
+    Stein's cone multiplier conjecture and maximal cone multipliers in every dimension
+  description: >-
+    Fifteen compared theorems on the cone multipliers T_a^lambda on R^(n+1), n >= 2, with symbol (1 - |xi|^2/(a
+    tau)^2)_+^lambda, where a > 0 is the aperture and lambda the order. (theorem_1_1_sufficiency,
+    theorem_1_1_necessity) Stein's conjecture of 1979: for 1 < p < infinity and lambda > max(0, n|1/p - 1/2| - 1/2)
+    the operator is bounded on L^p, with one norm for all apertures, and for p different from 2 and every other lambda
+    >= 0 it is not. (theorem_1_2_law, theorem_1_2_bounded_iff, theorem_1_2_extension, theorem_1_2_sharp) Let 1 < p <
+    infinity, let E be a nonempty set of positive apertures, let D be the number of dyadic octaves that E meets, and
+    let lambda > lambda_max(n, p), which is max(0, (n-1)/2 - n/p) for p >= 2 and (n+1)(1/p - 1/2) for p < 2. Then the
+    maximal operator over E has norm comparable to sqrt(log(1 + D)), on L^p and into weak L^p. It is bounded if and
+    only if D is finite, and then it extends to L^p with representatives that are continuous in the aperture. For 0 <=
+    lambda <= lambda_max(n, p) there is no strong bound on any interval [a_0, a_1] with 0 < a_0 < a_1.
+    (maxOp_measurable, canonicalFamily_measurable) The maximal functions are measurable. (existsUnique_slabProjection,
+    theorem_1_3_bound, theorem_1_3_convergence) If the temporal frequencies stay in a slab c_1 <= |tau| <= c_2 with 0
+    < c_1 < c_2, then for 1 < p < infinity and lambda > lambda_max(n, p) the maximal operator over all apertures is
+    bounded on L^p, and T_a^lambda f tends to f almost everywhere as a tends to infinity. (proposition_5_2) The weak
+    norm is at least a positive constant times sqrt(log(1 + D)) for every lambda > 0 and every finite p >= 1.
+    (theorem_1_4) For every sequence of apertures that tends to infinity or to zero there is a continuous, rapidly
+    decreasing function whose cone means are unbounded along the sequence at almost every point, for all lambda > 0 at
+    the same time. (conjecture_1_convergence_false, conjecture_1_boundedness_false) So both parts of Conjecture 1 of
+    Chen, He, Li and Yan are false for every lambda > 0. The library consists of 121 files written for this paper, in
+    lean/ConeMultiplier, and of 2,049 files of two public libraries, in lean/OAI and lean/TauCeti.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.CA, math.AP]
+  msc2020: [42B15, 42B25, 42B20, 35L05]
+sources:
+- title: "Stein's (1979) Cone Multiplier Conjecture Is True in Every Dimension"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25188787
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25188787
+  relationship: formalizes
+  note: >-
+    Preprint, version 3 (10.5281/zenodo.25546900). 10.5281/zenodo.25188787 is the concept DOI for all versions. The
+    numbers of the compared statements are those of version 3.
+- title: "Local smoothing for the Euclidean wave equation"
+  authors: [OpenAI]
+  id: "https://github.com/openai/math"
+  type: paper
+  location: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: background
+  note: >-
+    Preprint, October 25, 2026. The local smoothing estimate for the wave equation in all dimensions, which the paper
+    cites for Theorems 1.1 to 1.3. It is proved in the files of the folder OAI and is not a hypothesis.
+- title: "The multiplier problem for the ball"
+  authors: [Charles Fefferman]
+  id: 10.2307/1970864
+  type: paper
+  location: https://doi.org/10.2307/1970864
+  relationship: background
+  note: >-
+    Ann. of Math. (2) 94 (1971), 330-336. The paper cites it for the necessity of the condition at order 0. It is
+    proved in the library and is not a hypothesis.
+- title: "On pointwise convergence of cone multipliers"
+  authors: [Peng Chen, Danqing He, Xiaochun Li, Lixin Yan]
+  id: 10.1016/j.jfa.2025.110853
+  type: paper
+  location: https://doi.org/10.1016/j.jfa.2025.110853
+  relationship: background
+  note: >-
+    J. Funct. Anal. 288 (2025), no. 9, 110853. Conjecture 1 on page 3 is disproved here.
+related_formalizations:
+- id: https://github.com/openai/math/tree/25d68c071b4859f800ddbe07a3d51f37830104d2
+  relationship: builds-on
+  note: >-
+    Lean library, Apache License 2.0. The folder OAI has 2,044 of its files, among them the proof of local smoothing,
+    changed to Lean modules and repaired for Lean 4.35.0. REPAIRS.diff lists the repairs.
+- id: https://github.com/TauCetiProject/TauCeti
+  relationship: builds-on
+  note: >-
+    Lean library, Apache License 2.0. The folder TauCeti has five of its files, unchanged, among them the
+    interpolation theorem of Marcinkiewicz.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Stein's cone multiplier conjecture and maximal cone multipliers in every dimension
+  abstract: >-
+    Machine-checked proofs of the main theorems of the source paper. Stein's cone multiplier conjecture of 1979 holds
+    in every dimension. The maximal operator over a set of apertures has norm comparable to sqrt(log(1 + D)), where D
+    is the number of dyadic octaves that the set meets, above a sharp threshold. On slabs of temporal frequencies away
+    from zero the maximal operator over all apertures is bounded, with convergence almost everywhere. Without such a
+    restriction there is a continuous, rapidly decreasing function whose cone means diverge almost everywhere for all
+    positive orders at the same time, which disproves a conjecture of Chen, He, Li and Yan. No result of another
+    author is assumed: local smoothing for the wave equation comes from the public library openai/math, whose files
+    are included, and C. Fefferman's theorem on the multiplier of the ball is proved in the library.
+status:
+  scope: >-
+    The fifteen compared theorems state Theorems 1.1 to 1.4 and Proposition 5.2 of the paper and the two statements on
+    measurability of Section 1.2. No result of another author is assumed. Local smoothing for the wave equation, which
+    the paper takes from the literature, is proved in files of the public library openai/math that are part of this
+    package, and C. Fefferman's theorem on the multiplier of the ball is proved here. The library also proves Theorem
+    6.1, Propositions A.1 and A.2 and Lemma 3.2. Lemmas 2.1, 2.2 and 5.1 are proved in another form, and Lemmas 2.3
+    and 3.1 have no statement of their own, because the proofs use other forms of these bounds. Not formalized are
+    Table 1, the figures and the discussion in Section 7. CLAIM_MAP.tsv lists all of this.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    The Fourier transform has the kernel exp(-2 pi i w.z) of Mathlib. The symbol is homogeneous of degree zero, so the
+    operators are the same as in print, and in Theorem 1.3 only the names of the arbitrary numbers c_1 and c_2 change.
+    For the order 0 the symbol is the indicator function of the open cone. In Theorem 1.4 the function T_a^lambda f is
+    the continuous representative of the image of f under the multiplier on L^2. Several proofs take another route
+    than the printed ones. WHAT_TO_READ.md has the details.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: ConeMultiplier
+  statements:
+  - source: "Theorem 1.1, sufficiency: Stein's conjecture, Section 1.2. The norm of the extension is one number C for all apertures."
+    lean: ConeMultiplier.theorem_1_1_sufficiency
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.1, necessity, Section 1.2. No bound for Schwartz functions, so there is no bounded extension."
+    lean: ConeMultiplier.theorem_1_1_necessity
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, the aperture-entropy law, Section 1.2. The norms are least constants for Schwartz functions, as in print. For D(E) = infinity all four numbers are infinite."
+    lean: ConeMultiplier.theorem_1_2_law
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, in particular: bounded if and only if D(E) is finite, Section 1.2. For the strong and for the weak bound."
+    lean: ConeMultiplier.theorem_1_2_bounded_iff
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, extension to L^p for finite D(E), Section 1.2. One family of representatives, continuous in the aperture at almost every point, serves for all sets E."
+    lean: ConeMultiplier.theorem_1_2_extension
+    module: RegistryChallenge
+    status: proved
+  - source: "M_E f is measurable for Schwartz functions, Section 1.2. For every order >= 0 and every set E."
+    lean: ConeMultiplier.maxOp_measurable
+    module: RegistryChallenge
+    status: proved
+  - source: "The supremum of the continuous representatives is measurable, Section 1.2. Up to a set of measure zero, for every set E, also if D(E) is infinite."
+    lean: ConeMultiplier.canonicalFamily_measurable
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2, sharpness of the threshold on compact intervals and on slabs, Section 1.2. It covers p = 2 with order 0. The statement for inputs in a slab implies the one for all inputs."
+    lean: ConeMultiplier.theorem_1_2_sharp
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the operator P_slab on Schwartz functions, Section 1.2. It exists and is unique for every Schwartz symbol in the temporal frequency."
+    lean: ConeMultiplier.existsUnique_slabProjection
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, the maximal bound over all apertures, Section 1.2. The constant depends on n, p, the order, c_1 and c_2 only. The symbol may be complex."
+    lean: ConeMultiplier.theorem_1_3_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.3, convergence almost everywhere, Section 1.2. For every family of representatives that is continuous in the aperture. It exists by theorem_1_2_extension."
+    lean: ConeMultiplier.theorem_1_3_convergence
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 5.2, the lower bound for every order > 0 and every p >= 1, Section 5."
+    lean: ConeMultiplier.proposition_5_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, simultaneous divergence almost everywhere, Section 1.2. The function T_a f is the continuous representative of the image of f under the multiplier on L^2."
+    lean: ConeMultiplier.theorem_1_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, Conjecture 1 of Chen, He, Li and Yan: the part on convergence is false, Section 1.2. One function for all p and all orders > 0."
+    lean: ConeMultiplier.conjecture_1_convergence_false
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.4, Conjecture 1 of Chen, He, Li and Yan: the part on boundedness is false, Section 1.2. For p >= 1 and every order > 0, also into weak L^p."
+    lean: ConeMultiplier.conjecture_1_boundedness_false
+    module: RegistryChallenge
+    status: proved

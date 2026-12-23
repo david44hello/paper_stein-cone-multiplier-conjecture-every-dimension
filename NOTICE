@@ -1,0 +1,16 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes files of two public Lean libraries.
+
+1. openai/math (https://github.com/openai/math), commit
+   25d68c071b4859f800ddbe07a3d51f37830104d2, licensed under the Apache License,
+   Version 2.0 (lean/OAI_LICENSE).
+   - lean/OAI/: 2,044 files of that library with their original names. All of them
+     were changed. The first line of each file says how, and lean/REPAIRS.diff
+     describes the change that is common to all files and lists every other change.
+
+2. TauCetiProject/TauCeti (https://github.com/TauCetiProject/TauCeti), commit
+   040e460d13a512f97280ca701265d75f71114490, Copyright (c) 2026 The Tau Ceti
+   contributors, licensed under the Apache License, Version 2.0 (same text as
+   lean/OAI_LICENSE).
+   - lean/TauCeti/: five files of that library, unchanged.
