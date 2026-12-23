@@ -1,0 +1,31 @@
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+name = "cone_multiplier"
+version = "0.1.0"
+defaultTargets = ["ConeMultiplier", "RegistrySolution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.35.0"
+
+[[lean_lib]]
+name = "ConeMultiplier"
+
+[[lean_lib]]
+name = "RegistryChallenge"
+
+[[lean_lib]]
+name = "RegistrySolution"
+
+# Files of the public library github.com/openai/math, commit 25d68c0 (Apache 2.0), changed for Lean 4.35. See NOTICE.
+[[lean_lib]]
+name = "OAI"
+
+# Files of the public library github.com/TauCetiProject/TauCeti, commit 040e460d (Apache 2.0), unchanged. See NOTICE.
+[[lean_lib]]
+name = "TauCeti"
