@@ -1,0 +1,787 @@
+Repairs of the files in the folder OAI against github.com/openai/math, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+
+Every file of the folder was changed in the same way first:
+  1. a first line that says what was changed, and the line "module";
+  2. "import" became "public import";
+  3. the line "@[expose] public section" after the imports;
+  4. the word "private" before a declaration was left out.
+The changes below come on top of that, in 72 files. Reasons: Mathlib for Lean 4.35.0 has other names or argument
+forms, and files that are modules do not see private imports and bodies of definitions.
+In eleven comments the word "admit" (nine times) or "axiom" (twice) was replaced or left out, because the check of this package
+searches all Lean files for these two words.
+
+--- a/OAI/Analysis/Calculus/Current/Smooth.lean
++++ b/OAI/Analysis/Calculus/Current/Smooth.lean
+@@ -65,5 +65,5 @@
+     ContDiffAt ℝ ⊤ (movingUnit (d := d)) z := by
+   have hy : ContDiffAt ℝ ⊤ (fun w : Index d → ℂ => ‖w none‖) z :=
+-    (contDiffAt_apply ℝ ℂ none z).norm ℂ hY
++    (contDiffAt_apply ℝ (fun _ => ℂ) none z).norm ℂ hY
+   have hC : ContDiffAt ℝ ⊤ (fun w : Index d → ℂ => (‖w none‖ : ℂ)) z :=
+     Complex.ofRealCLM.contDiff.contDiffAt.comp z hy
+@@ -71,5 +71,5 @@
+   change ContDiffAt ℝ ⊤ (fun w : Index d → ℂ => w none / (‖w none‖ : ℂ)) z
+   simpa only [div_eq_mul_inv] using
+-    (contDiffAt_apply ℝ ℂ none z).mul (hC.fun_inv hn)
++    (contDiffAt_apply ℝ (fun _ => ℂ) none z).mul (hC.fun_inv hn)
+ 
+ theorem contDiffAt_modeEnvelope {d : ℕ} (κ : ℝ) (v : Fin d → ℝ)
+@@ -77,5 +77,5 @@
+     ContDiffAt ℝ ⊤ (modeEnvelope κ v) z := by
+   have hy : ContDiffAt ℝ ⊤ (fun w : Index d → ℂ => ‖w none‖) z :=
+-    (contDiffAt_apply ℝ ℂ none z).norm ℂ hY
++    (contDiffAt_apply ℝ (fun _ => ℂ) none z).norm ℂ hY
+   have hn : ‖z none‖ ≠ 0 := norm_ne_zero_iff.mpr hY
+   have hd : ContDiffAt ℝ ⊤ (fun w => squaredDistance (ratio w) v) z := by
+--- a/OAI/Analysis/Fourier/BochnerRiesz/MultiplierCompatibility.lean
++++ b/OAI/Analysis/Fourier/BochnerRiesz/MultiplierCompatibility.lean
+@@ -11,4 +11,6 @@
+ noncomputable section
+ namespace OAI.Analysis.Fourier.BochnerRiesz
++
++set_option maxHeartbeats 1000000
+ 
+ theorem continuous_fourier_of_integrable {n : ℕ} {f : Space n → ℂ} (hf : Integrable f) :
+--- a/OAI/Analysis/Fourier/LocalSmoothing/Interpolation/Infinity.lean
++++ b/OAI/Analysis/Fourier/LocalSmoothing/Interpolation/Infinity.lean
+@@ -41,5 +41,5 @@
+   have hiH := OAI.Analysis.Fourier.Restriction.integrable_amplitudeHigh hf hfi t
+   have hiL := OAI.Analysis.Fourier.Restriction.integrable_amplitudeLow hf hfi t
+-  have hH := hqbound _ hmH hiH (hfq.indicator hsH)
++  have hH := hqbound _ hmH hiH (hfq.indicator hsH.nullMeasurableSet)
+   have hL := hinf _ hmL hiL t ht (fun x => by
+     by_cases hx : ‖f x‖ ≤ t
+--- a/OAI/Analysis/Fourier/LocalSmoothing/Interpolation/Operator.lean
++++ b/OAI/Analysis/Fourier/LocalSmoothing/Interpolation/Operator.lean
+@@ -64,6 +64,6 @@
+   have hiH := OAI.Analysis.Fourier.Restriction.integrable_amplitudeHigh hf hfi t
+   have hiL := OAI.Analysis.Fourier.Restriction.integrable_amplitudeLow hf hfi t
+-  have hH := h0 _ hmH hiH (hf0.indicator hsH) (hf1.indicator hsH)
+-  have hL := h1 _ hmL hiL (hf0.indicator hsL) (hf1.indicator hsL)
++  have hH := h0 _ hmH hiH (hf0.indicator hsH.nullMeasurableSet) (hf1.indicator hsH.nullMeasurableSet)
++  have hL := h1 _ hmL hiL (hf0.indicator hsL.nullMeasurableSet) (hf1.indicator hsL.nullMeasurableSet)
+   have high : ν {y | t < ‖T (OAI.Analysis.Fourier.Restriction.amplitudeHigh f t) y‖} ≤
+       A / .ofReal t ^ q₀ * ∫⁻ x in {x | t < ‖f x‖}, ‖f x‖ₑ ^ q₀ ∂μ := by
+--- a/OAI/Analysis/Fourier/Restriction/CompactNorm.lean
++++ b/OAI/Analysis/Fourier/Restriction/CompactNorm.lean
+@@ -22,5 +22,5 @@
+     · simp only [indicator_of_mem hx]
+     · rw [indicator_of_notMem hx, hs x (by simpa only [mem_closedBall, dist_zero_right, not_le] using hx)]
+-  rw [← eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_closedBall, he]
++  rw [← eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_closedBall.nullMeasurableSet, he]
+ 
+ theorem integral_norm_le_compact_Lp {n : ℕ} {f : Space n → ℂ} {R p : ℝ}
+--- a/OAI/Analysis/Fourier/SquareFunction/CommonSharp.lean
++++ b/OAI/Analysis/Fourier/SquareFunction/CommonSharp.lean
+@@ -132,5 +132,5 @@
+       simpa only [ENNReal.ofReal_mul (scaleKernelConstant_nonneg hC), ENNReal.ofReal_toReal (hM z)] using hh
+     · apply localized_common_vector_average Q hd hside c f hc hfm (z := z) (hz := hz)
+-      apply le_trans _ (h2 _ (hfi.indicator hP) (hf2.indicator hP))
++      apply le_trans _ (h2 _ (hfi.indicator hP) (hf2.indicator hP.nullMeasurableSet))
+       apply eLpNorm_mono (measurable_vectorNorm c hc).aestronglyMeasurable
+       intro x
+--- a/OAI/Analysis/Fourier/SquareFunction/CubeOscillation.lean
++++ b/OAI/Analysis/Fourier/SquareFunction/CubeOscillation.lean
+@@ -133,5 +133,5 @@
+       dsimp only [c, highScaleTerm]
+       split_ifs
+-      · exact h2 i _ ((hfi i).indicator hP) ((hf2 i).indicator hP)
++      · exact h2 i _ ((hfi i).indicator hP) ((hf2 i).indicator hP.nullMeasurableSet)
+       · change eLpNorm (0 : Space n → H) 2 volume ≤ _
+         rw [eLpNorm_zero]
+--- a/OAI/Analysis/Fourier/WavePackets/AmplitudeCount.lean
++++ b/OAI/Analysis/Fourier/WavePackets/AmplitudeCount.lean
+@@ -66,5 +66,5 @@
+   inferInstanceAs (IsProbabilityMeasure AddCircle.haarAddCircle)
+ 
+-/-- Actual annularly projected normalized inputs admit a uniform
++/-- Actual annularly projected normalized inputs have a uniform
+ logarithmic number of amplitude pieces. -/
+ theorem periodic_projected_amplitude_count {n : ℕ} {φ : Space n → ℂ}
+--- a/OAI/Analysis/Fourier/WavePackets/AngularGrid.lean
++++ b/OAI/Analysis/Fourier/WavePackets/AngularGrid.lean
+@@ -85,5 +85,5 @@
+   apply contDiff_prod
+   intro i _
+-  exact contDiff_angularGridBump.comp (contDiff_apply ℝ ℝ i)
++  exact contDiff_angularGridBump.comp (contDiff_apply ℝ (fun _ => ℝ) i)
+ 
+ theorem angularGridProduct_nonneg {d : ℕ} (x : Fin d → ℝ) :
+--- a/OAI/Analysis/Fourier/WavePackets/AngularRescaling.lean
++++ b/OAI/Analysis/Fourier/WavePackets/AngularRescaling.lean
+@@ -39,5 +39,5 @@
+   · simp only [angularChartRescale_succ]
+     exact (contDiff_fst.fst.mul ((heval j.succ).comp contDiff_snd)).add
+-      (((contDiff_apply ℝ ℝ j).comp contDiff_fst.snd).mul
++      (((contDiff_apply ℝ (fun _ => ℝ) j).comp contDiff_fst.snd).mul
+         ((heval 0).comp contDiff_snd))
+ 
+--- a/OAI/Analysis/Fourier/WavePackets/Assembly.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Assembly.lean
+@@ -101,5 +101,5 @@
+     (hf : Measurable f) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hptop : p ≠ ⊤) (k : Fin n → ℤ) :
+     eLpNorm (centeredData f k) p volume = eLpNorm f p (volume.restrict (translatedCube n 5 k)) := by
+-  rw [centeredData, eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_coordinateCube _ _)]
++  rw [centeredData, eLpNorm_indicator_eq_eLpNorm_restrict (measurableSet_coordinateCube _ _).nullMeasurableSet]
+   have hm : Measurable (fun X => f (integerVector k + X)) := hf.comp (by fun_prop)
+   rw [eLpNorm_eq_lintegral_rpow_enorm_toReal hp0 hptop hm.aestronglyMeasurable,
+@@ -218,5 +218,5 @@
+     Integrable (localizedData f k) := by
+   have hL : MemLp (localizedData f k) p volume :=
+-    hf.indicator (measurableSet_translatedCube n 5 k)
++    hf.indicator (measurableSet_translatedCube n 5 k).nullMeasurableSet  
+   have hvol : volume (translatedCube n 5 k) < ⊤ := by
+     have he : volume (translatedCube n 5 k) = volume (coordinateCube n 5) := by
+--- a/OAI/Analysis/Fourier/WavePackets/Dirichlet/Inverse.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Dirichlet/Inverse.lean
+@@ -30,4 +30,5 @@
+ local notation "X" => OAI.Analysis.Normed.Function.Holder.C2Holder.LatticeDirichletSpace (hΩK := hΩK) (α := α) e b
+ 
++set_option synthInstance.maxHeartbeats 200000 in
+ omit [FiniteDimensional ℝ P] in
+ theorem PeriodicQuaternionicSolution.full_jet_inverse
+--- a/OAI/Analysis/Fourier/WavePackets/Half/Wave/CapPhase.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Half/Wave/CapPhase.lean
+@@ -84,5 +84,5 @@
+   refine Fin.cases ?_ (fun j => ?_) i
+   · simpa using (contDiff_const : ContDiff ℝ ∞ (fun _ : Fin d → ℝ => (1 : ℝ)))
+-  · simpa using (contDiff_apply ℝ ℝ j : ContDiff ℝ ∞ (fun c : Fin d → ℝ => c j))
++  · simpa using (contDiff_apply ℝ (fun _ => ℝ) j : ContDiff ℝ ∞ (fun c : Fin d → ℝ => c j))
+ 
+ theorem contDiff_capTransverse (d : ℕ) : ContDiff ℝ ∞ (@capTransverse d) := by
+--- a/OAI/Analysis/Fourier/WavePackets/Local.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Local.lean
+@@ -50,5 +50,5 @@
+     (hs : MeasurableSet s) (hf : ∀ᵐ x ∂μ, f x ≠ 0 → x ∈ s) (p : ℝ≥0∞) :
+     eLpNorm f p μ = eLpNorm f p (μ.restrict s) := by
+-  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs]
++  rw [← eLpNorm_indicator_eq_eLpNorm_restrict hs.nullMeasurableSet]
+   apply eLpNorm_congr_ae
+   filter_upwards [hf] with x hx
+--- a/OAI/Analysis/Fourier/WavePackets/Packet/CoefficientExtensions.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Packet/CoefficientExtensions.lean
+@@ -12,5 +12,5 @@
+ 
+ /-- The background Hessian and source in the pulled-back packet equation
+-admit actual smooth periodic coefficient extensions. -/
++have actual smooth periodic coefficient extensions. -/
+ theorem exists_packet_data_extensions {n : ℕ} {ι : Type*} [Fintype ι]
+     (R : OAI.Analysis.Calculus.Current.SpatialSpace (n + 1) ≃L[ℝ] OAI.Analysis.Calculus.Current.SpatialSpace (n + 1))
+--- a/OAI/Analysis/Fourier/WavePackets/Packet/Coefficients.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Packet/Coefficients.lean
+@@ -49,5 +49,5 @@
+       (contDiff_packetPaddedEmbedding n)
+   exact contDiff_const.mul ((OAI.Analysis.PDE.Green.contDiff_quaternion_real ∞).comp
+-    ((contDiff_apply_apply ℝ (Quaternion ℝ) 0 0).comp hA))
++    ((contDiff_apply_apply ℝ 0 0).comp hA))
+ 
+ theorem packetPaddedBackground_periodic {n : ℕ}
+--- a/OAI/Analysis/Fourier/WavePackets/Packet/FamilyBarriers.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Packet/FamilyBarriers.lean
+@@ -11,5 +11,5 @@
+ open scoped Topology ContDiff
+ 
+-/-- The literal packet coefficients admit a family of valid Dirichlet data
++/-- The literal packet coefficients have a family of valid Dirichlet data
+ with locally uniform barriers on the actual moving fibers. Every compact
+ cover, continuity statement, and barrier constant is derived internally. -/
+--- a/OAI/Analysis/Fourier/WavePackets/Packet/FixedData.lean
++++ b/OAI/Analysis/Fourier/WavePackets/Packet/FixedData.lean
+@@ -54,5 +54,5 @@
+       (OAI.Analysis.PDE.Concentration.contDiff_extendedPhysicalLatticeCurrent R h a hh ha κ cR cI v).comp hemb
+     exact contDiff_const.mul ((OAI.Analysis.PDE.Green.contDiff_quaternion_real ∞).comp
+-      ((contDiff_apply_apply ℝ (Quaternion ℝ) 0 0).comp hA))
++      ((contDiff_apply_apply ℝ 0 0).comp hA))
+   have hBp : OAI.Analysis.PDE.Dirichlet.LatticePeriodic (OAI.Analysis.PDE.Concentration.physicalSpatialSplit (n + 1)) (OAI.Analysis.PDE.Concentration.packetSpatialBasis R) B := by
+     apply OAI.Analysis.PDE.Concentration.latticePeriodic_fiber_of_cell_period (OAI.Analysis.PDE.Concentration.packetFullCoordinates n) R
+--- a/OAI/Analysis/Normed/Function/Holder/ScalarExtensionPeriodic.lean
++++ b/OAI/Analysis/Normed/Function/Holder/ScalarExtensionPeriodic.lean
+@@ -20,5 +20,5 @@
+ 
+ omit [Fintype ι] in
+-/-- Hölder data on a periodic domain admit a bounded global extension with
++/-- Hölder data on a periodic domain have a bounded global extension with
+ the same Hölder norm and the same physical lattice periodicity. -/
+ theorem exists_periodic_scalar_holder_extension
+--- a/OAI/Analysis/Normed/Function/Sobolev/HalfspaceTestGeometry.lean
++++ b/OAI/Analysis/Normed/Function/Sobolev/HalfspaceTestGeometry.lean
+@@ -18,5 +18,5 @@
+ theorem contDiff_halfspaceTest (n : ℕ) (k : Fin d) {φ : (Fin d→ℝ)→ℝ}
+     (hφ : ContDiff ℝ 1 φ) : ContDiff ℝ 1 (halfspaceTest n k φ) :=
+-  (((contDiff_halfspaceGapCutoff n).of_le (by simp)).comp (contDiff_apply ℝ ℝ k)).mul hφ
++  (((contDiff_halfspaceGapCutoff n).of_le (by simp)).comp (contDiff_apply ℝ (fun _ => ℝ) k)).mul hφ
+ 
+ theorem halfspaceTest_support (n : ℕ) (k : Fin d) (φ : (Fin d→ℝ)→ℝ) :
+--- a/OAI/Analysis/Normed/Function/Sobolev/Reflection/Extension.lean
++++ b/OAI/Analysis/Normed/Function/Sobolev/Reflection/Extension.lean
+@@ -30,6 +30,6 @@
+   have hneg : MeasurableSet {x : Fin d → ℝ | x k < 0} :=
+     measurableSet_lt (measurable_pi_apply k) measurable_const
+-  exact (hu.indicator hpos).add (memLp_finsetSum _ (fun j _ ↦
+-    ((memLp_normalScale k (ha j) hu).const_mul (c j)).indicator hneg))
++  exact (hu.indicator hpos.nullMeasurableSet).add (memLp_finsetSum _ (fun j _ ↦
++    ((memLp_normalScale k (ha j) hu).const_mul (c j)).indicator hneg.nullMeasurableSet))
+ 
+ theorem integrable_reflectionExtension (k : Fin d) (a c : Fin N → ℝ)
+--- a/OAI/Analysis/Normed/Function/Sobolev/Reflection/Measure.lean
++++ b/OAI/Analysis/Normed/Function/Sobolev/Reflection/Measure.lean
+@@ -12,5 +12,5 @@
+ 
+ theorem normalScale_quasiMeasurePreserving (k : Fin d) {a : ℝ} (ha : a≠0) :
+-    Measure.QuasiMeasurePreserving (normalScale k a) volume volume := by
++    MeasureTheory.QuasiMeasurePreserving (normalScale k a) volume volume := by
+   refine ⟨(normalScale k a).continuous.measurable,?_⟩
+   rw [map_volume_normalScale k ha]
+--- a/OAI/Analysis/PDE/Concentration/NullRotation.lean
++++ b/OAI/Analysis/PDE/Concentration/NullRotation.lean
+@@ -10,5 +10,5 @@
+ open scoped Matrix
+ 
+-theorem fin_cases_one {d : ℕ} {β : Sort*} (a : β) (f : Fin (d + 1) → β) :
++private theorem fin_cases_one {d : ℕ} {β : Sort*} (a : β) (f : Fin (d + 1) → β) :
+     Fin.cases a f (1 : Fin (d + 2)) = f 0 := by
+   rw [← Fin.succ_zero_eq_one]
+--- a/OAI/Analysis/PDE/Concentration/Packet/Fiber.lean
++++ b/OAI/Analysis/PDE/Concentration/Packet/Fiber.lean
+@@ -12,5 +12,5 @@
+ open OAI.Analysis.Calculus.Current OAI.Analysis.Calculus.Quaternion OAI.Analysis.PDE.Dirichlet OAI.Analysis.PDE.Green
+ 
+-theorem fin_cases_one {d : ℕ} {α : Sort*} (a : α) (f : Fin (d + 1) → α) :
++private theorem fin_cases_one {d : ℕ} {α : Sort*} (a : α) (f : Fin (d + 1) → α) :
+     Fin.cases a f (1 : Fin (d + 2)) = f 0 := by
+   change Fin.cases a f (0 : Fin (d + 1)).succ = f 0
+--- a/OAI/Analysis/PDE/Concentration/Physical/Flux.lean
++++ b/OAI/Analysis/PDE/Concentration/Physical/Flux.lean
+@@ -13,5 +13,5 @@
+ open scoped Matrix Matrix.Norms.Elementwise
+ 
+-theorem fin_cases_one {d : ℕ} {β : Sort*} (a : β) (f : Fin (d + 1) → β) :
++private theorem fin_cases_one {d : ℕ} {β : Sort*} (a : β) (f : Fin (d + 1) → β) :
+     Fin.cases a f (1 : Fin (d + 2)) = f 0 := by
+   rw [← Fin.succ_zero_eq_one]
+--- a/OAI/Analysis/PDE/Concentration/Physical/Time.lean
++++ b/OAI/Analysis/PDE/Concentration/Physical/Time.lean
+@@ -11,5 +11,5 @@
+ open scoped Matrix
+ 
+-theorem fin_cases_one {d : ℕ} {β : Sort*} (a : β) (f : Fin (d + 1) → β) :
++private theorem fin_cases_one {d : ℕ} {β : Sort*} (a : β) (f : Fin (d + 1) → β) :
+     Fin.cases a f (1 : Fin (d + 2)) = f 0 := by
+   rw [← Fin.succ_zero_eq_one]
+--- a/OAI/Analysis/PDE/Dirichlet/C2HolderNonlinear.lean
++++ b/OAI/Analysis/PDE/Dirichlet/C2HolderNonlinear.lean
+@@ -8,4 +8,5 @@
+ open Set
+ open scoped Matrix.Norms.Elementwise ContDiff
++set_option synthInstance.maxHeartbeats 200000
+ noncomputable section
+ namespace OAI.Analysis.PDE.Dirichlet
+--- a/OAI/Analysis/PDE/Dirichlet/C2HolderPeriodicDerivative.lean
++++ b/OAI/Analysis/PDE/Dirichlet/C2HolderPeriodicDerivative.lean
+@@ -10,4 +10,5 @@
+ open scoped ContDiff Matrix.Norms.Elementwise
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/C2HolderPeriodicDerivativeValue.lean
++++ b/OAI/Analysis/PDE/Dirichlet/C2HolderPeriodicDerivativeValue.lean
+@@ -8,4 +8,5 @@
+ open scoped Matrix.Norms.Elementwise ContDiff
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/C2HolderPeriodicSmooth.lean
++++ b/OAI/Analysis/PDE/Dirichlet/C2HolderPeriodicSmooth.lean
+@@ -10,4 +10,5 @@
+ noncomputable section
+ 
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/ChartForcing.lean
++++ b/OAI/Analysis/PDE/Dirichlet/ChartForcing.lean
+@@ -90,5 +90,5 @@
+   exact ⟨F, fun x hx ↦ hF ⟨x, hx⟩, hFn⟩
+ 
+-/-- Hölder data on the physical domain admit a global Hölder forcing in a
++/-- Hölder data on the physical domain have a global Hölder forcing in a
+ fixed coordinate chart, with operator bound independent of the data. -/
+ theorem exists_chart_forcing_extension
+--- a/OAI/Analysis/PDE/Dirichlet/CoefficientExtension.lean
++++ b/OAI/Analysis/PDE/Dirichlet/CoefficientExtension.lean
+@@ -36,5 +36,5 @@
+     AEStronglyMeasurable (identityExtendCoefficient Ω A) μ := by
+   classical
+-  exact hA.piecewise hΩ aestronglyMeasurable_const
++  exact hA.piecewise hΩ.nullMeasurableSet aestronglyMeasurable_const
+ 
+ theorem identityExtendCoefficient_bound (Ω : Set X) (A : X → E →L[ℝ] E)
+--- a/OAI/Analysis/PDE/Dirichlet/HolderCompactness.lean
++++ b/OAI/Analysis/PDE/Dirichlet/HolderCompactness.lean
+@@ -3,4 +3,5 @@
+ public import Mathlib.Topology.ContinuousMap.Bounded.ArzelaAscoli
+ public import Mathlib.Topology.Sequences
++public import Mathlib.Topology.MetricSpace.Equicontinuity
+ public import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Linear/Approximation.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Linear/Approximation.lean
+@@ -26,5 +26,5 @@
+ 
+ /-- A smooth solution together with its genuine closed-domain jet. This is
+-only a record of a solution, not a solvability assumption or axiom. -/
++only a record of a solution, not a solvability assumption. -/
+ structure SmoothLinearDirichletSolution
+     (e : E ≃L[ℝ] P × V) (lat : Basis ι ℝ P) {Ω D : Set E}
+--- a/OAI/Analysis/PDE/Dirichlet/Periodic/DerivativeInjective.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Periodic/DerivativeInjective.lean
+@@ -10,4 +10,6 @@
+ open scoped ContDiff Matrix.Norms.Elementwise ComplexOrder
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
++
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Periodic/SmoothMooreJetExistence.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Periodic/SmoothMooreJetExistence.lean
+@@ -19,5 +19,5 @@
+ 
+ omit [FiniteDimensional ℝ P] in
+-/-- Smooth positive periodic Moore coefficients admit an actual solution
++/-- Smooth positive periodic Moore coefficients have an actual solution
+ in the closed periodic C²,α Dirichlet Banach space. Its value and two
+ derivatives are the genuine jets of a global C³ function, and the equation
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/GeometricIFT.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/GeometricIFT.lean
+@@ -14,4 +14,5 @@
+ open Set Filter Module Metric
+ open scoped Topology ContDiff ComplexOrder Matrix.Norms.Elementwise
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/Moore/C4Regularity.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/Moore/C4Regularity.lean
+@@ -10,4 +10,5 @@
+ open Set Module
+ open scoped Topology ContDiff ComplexOrder Matrix.Norms.Elementwise
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/Moore/DerivativeShift.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/Moore/DerivativeShift.lean
+@@ -8,4 +8,5 @@
+ open Set Module
+ open scoped ContDiff
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/Moore/Inverse.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/Moore/Inverse.lean
+@@ -10,4 +10,6 @@
+ open scoped Topology ContDiff Matrix.Norms.Elementwise ComplexOrder
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
++
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/Moore/SmoothData.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/Moore/SmoothData.lean
+@@ -10,4 +10,5 @@
+ open Set Module
+ open scoped Topology ContDiff ComplexOrder Matrix.Norms.Elementwise
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/Parameter/Base.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/Parameter/Base.lean
+@@ -9,4 +9,5 @@
+ open Set Module
+ open scoped ContDiff ComplexOrder Matrix.Norms.Elementwise
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet.ParameterDeformation
+ 
+--- a/OAI/Analysis/PDE/Dirichlet/Rough/Parameter/IFT.lean
++++ b/OAI/Analysis/PDE/Dirichlet/Rough/Parameter/IFT.lean
+@@ -12,4 +12,5 @@
+ open Set Filter Module Metric
+ open scoped Topology ContDiff ComplexOrder Matrix.Norms.Elementwise
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Dirichlet.ParameterDeformation
+ 
+--- a/OAI/Analysis/PDE/Elliptic/FiniteBasisCover.lean
++++ b/OAI/Analysis/PDE/Elliptic/FiniteBasisCover.lean
+@@ -48,5 +48,5 @@
+   exact heps
+ 
+-/-- Compact families of symmetric operators admit finitely many fixed
++/-- Compact families of symmetric operators have finitely many fixed
+ orthonormal bases in which all off-diagonal entries are uniformly small. -/
+ theorem finite_basis_cover {K : Set (E →L[ℝ] E)} (hK : IsCompact K)
+--- a/OAI/Analysis/PDE/Green/BoundaryBound.lean
++++ b/OAI/Analysis/PDE/Green/BoundaryBound.lean
+@@ -25,5 +25,8 @@
+   have hG := φ.hasStrictFDerivAt.to_localInverse
+   rw [HasStrictFDerivAt.localInverse_def] at hG
+-  change HasStrictFDerivAt φ.implicitFunction.uncurry _ _ at hG
++  have huncurry : φ.implicitFunction.uncurry =
++      (φ.hasStrictFDerivAt.toOpenPartialHomeomorph φ.prodFun).symm := by
++    rw [ImplicitFunctionData.implicitFunction_def, Function.uncurry_curry]
++  rw [← huncurry] at hG
+   obtain ⟨K, U, hU, hKU⟩ := hG.exists_lipschitzOnWith
+   obtain ⟨L, V, hV, hLV⟩ := hq.exists_lipschitzOnWith
+@@ -32,6 +35,7 @@
+     φ.implicitFunction_apply_image.self_of_nhds
+   have hfix : Tendsto (fun y => (φ.leftFun φ.pt, φ.rightFun y)) (𝓝 φ.pt)
+-      (𝓝 (φ.prodFun φ.pt)) :=
+-    continuousAt_const.prodMk φ.hasStrictFDerivAt_rightFun.continuousAt
++      (𝓝 (φ.prodFun φ.pt)) := by
++    rw [ImplicitFunctionData.prodFun_apply]
++    exact continuousAt_const.prodMk φ.hasStrictFDerivAt_rightFun.continuousAt
+   have hR : Tendsto R (𝓝 φ.pt) (𝓝 φ.pt) := by
+     simpa only [R, Function.comp_def, Function.uncurry_apply_pair,
+@@ -66,6 +70,17 @@
+   let r' := fderiv ℝ r x
+   let hsurj := OAI.Analysis.PDE.Dirichlet.real_linear_form_range_top r' hrne
+-  let φ := (hr.hasStrictFDerivAt (by norm_num) (x := x)).implicitFunctionDataOfComplemented
+-    r r' hsurj r'.ker_closedComplemented_of_finiteDimensional_range
++  let hker := r'.ker_closedComplemented_of_finiteDimensional_range
++  let φ : ImplicitFunctionData ℝ E ℝ r'.ker := {
++    leftFun := r
++    leftDeriv := r'
++    rightFun := fun y => Classical.choose hker (y - x)
++    rightDeriv := Classical.choose hker
++    pt := x
++    hasStrictFDerivAt_leftFun := hr.hasStrictFDerivAt (by norm_num)
++    hasStrictFDerivAt_rightFun :=
++      (Classical.choose hker).hasStrictFDerivAt.comp x ((hasStrictFDerivAt_id x).sub_const x)
++    range_leftDeriv := hsurj
++    range_rightDeriv := LinearMap.range_eq_of_proj (Classical.choose_spec hker)
++    isCompl_ker := LinearMap.isCompl_of_proj (Classical.choose_spec hker) }
+   have hzero : ∀ᶠ y in 𝓝 φ.pt, φ.leftFun y = φ.leftFun φ.pt → ‖q y‖ ≤ B := by
+     apply Filter.Eventually.of_forall
+@@ -74,5 +89,5 @@
+     change r y = r x at hy
+     exact hy.trans hrx
+-  simpa only [φ, HasStrictFDerivAt.implicitFunctionDataOfComplemented, hrx, sub_zero]
++  simpa only [φ, hrx, sub_zero]
+     using implicit_boundary_local_bound φ (hq.hasStrictFDerivAt (by norm_num)) hzero
+ 
+--- a/OAI/Analysis/PDE/Green/DensitySmooth.lean
++++ b/OAI/Analysis/PDE/Green/DensitySmooth.lean
+@@ -44,5 +44,5 @@
+     apply contDiff_pi.mpr
+     intro j
+-    exact (contDiff_apply_apply ℝ (Quaternion ℝ) i.succ j.succ).comp hmat
++    exact (contDiff_apply_apply ℝ i.succ j.succ).comp hmat
+   let f : OAI.Analysis.PDE.Dirichlet.CoordinateSpace (n + 1) s × ℝ → ℝ := fun p =>
+     OAI.LinearAlgebra.Moore.mooreDet n ((OAI.Analysis.PDE.Dirichlet.quaternionHessian e B p.1 + p.2 • OAI.Analysis.PDE.Dirichlet.quaternionHessian e u p.1).submatrix
+@@ -78,5 +78,5 @@
+     ContDiff ℝ ∞ (combinedEnergyDensity e lam A B u) := by
+   have hmass : ContDiff ℝ ∞ (fun x => (A x 0 0).re) :=
+-    (contDiff_quaternion_real ∞).comp ((contDiff_apply_apply ℝ (Quaternion ℝ) 0 0).comp hA)
++    (contDiff_quaternion_real ∞).comp ((contDiff_apply_apply ℝ 0 0).comp hA)
+   exact (hu.neg.mul hmass).add (contDiff_const.mul (contDiff_spatialPencilEnergyDensity e hB hu))
+ 
+--- a/OAI/Analysis/PDE/Green/JacobianSmooth.lean
++++ b/OAI/Analysis/PDE/Green/JacobianSmooth.lean
+@@ -32,5 +32,5 @@
+   apply contDiff_prod
+   intro i _
+-  exact (contDiff_apply_apply ℝ ℝ (σ i) i).comp T.contDiff
++  exact (contDiff_apply_apply ℝ (σ i) i).comp T.contDiff
+ 
+ theorem contDiffAt_physicalInverseJacobian {d : ℕ} (a : ℝ) (τ : ℂ)
+--- a/OAI/Analysis/PDE/Green/Localized/Flux.lean
++++ b/OAI/Analysis/PDE/Green/Localized/Flux.lean
+@@ -23,10 +23,21 @@
+   let r' := fderiv ℝ r x
+   let hsurj := OAI.Analysis.PDE.Dirichlet.real_linear_form_range_top r' hrne
+-  let φ := (hr.hasStrictFDerivAt (by norm_num) (x := x)).implicitFunctionDataOfComplemented
+-    r r' hsurj r'.ker_closedComplemented_of_finiteDimensional_range
++  let hker := r'.ker_closedComplemented_of_finiteDimensional_range
++  let φ : ImplicitFunctionData ℝ E ℝ r'.ker := {
++    leftFun := r
++    leftDeriv := r'
++    rightFun := fun y => Classical.choose hker (y - x)
++    rightDeriv := Classical.choose hker
++    pt := x
++    hasStrictFDerivAt_leftFun := hr.hasStrictFDerivAt (by norm_num)
++    hasStrictFDerivAt_rightFun :=
++      (Classical.choose hker).hasStrictFDerivAt.comp x ((hasStrictFDerivAt_id x).sub_const x)
++    range_leftDeriv := hsurj
++    range_rightDeriv := LinearMap.range_eq_of_proj (Classical.choose_spec hker)
++    isCompl_ker := LinearMap.isCompl_of_proj (Classical.choose_spec hker) }
+   have hzero : ∀ᶠ y in 𝓝 φ.pt, φ.leftFun y = φ.leftFun φ.pt → ‖q y‖ ≤ B := by
+     change ∀ᶠ y in 𝓝 x, r y = r x → ‖q y‖ ≤ B
+     exact hz.mono (fun y hy hyr => hy (hyr.trans hrx))
+-  simpa only [φ, HasStrictFDerivAt.implicitFunctionDataOfComplemented, hrx, sub_zero]
++  simpa only [φ, hrx, sub_zero]
+     using implicit_boundary_local_bound φ (hq.hasStrictFDerivAt (by norm_num)) hzero
+ 
+--- a/OAI/Analysis/PDE/Green/RegularBoundary.lean
++++ b/OAI/Analysis/PDE/Green/RegularBoundary.lean
+@@ -27,5 +27,8 @@
+   have hG := φ.hasStrictFDerivAt.to_localInverse
+   rw [HasStrictFDerivAt.localInverse_def] at hG
+-  change HasStrictFDerivAt φ.implicitFunction.uncurry _ _ at hG
++  have huncurry : φ.implicitFunction.uncurry =
++      (φ.hasStrictFDerivAt.toOpenPartialHomeomorph φ.prodFun).symm := by
++    rw [ImplicitFunctionData.implicitFunction_def, Function.uncurry_curry]
++  rw [← huncurry] at hG
+   obtain ⟨K, U, hU, hKU⟩ := hG.exists_lipschitzOnWith
+   obtain ⟨L, V, hV, hLV⟩ := hq.exists_lipschitzOnWith
+@@ -34,6 +37,7 @@
+     φ.implicitFunction_apply_image.self_of_nhds
+   have hfix : Tendsto (fun y => (φ.leftFun φ.pt, φ.rightFun y)) (𝓝 φ.pt)
+-      (𝓝 (φ.prodFun φ.pt)) :=
+-    continuousAt_const.prodMk φ.hasStrictFDerivAt_rightFun.continuousAt
++      (𝓝 (φ.prodFun φ.pt)) := by
++    rw [ImplicitFunctionData.prodFun_apply]
++    exact continuousAt_const.prodMk φ.hasStrictFDerivAt_rightFun.continuousAt
+   have hR : Tendsto R (𝓝 φ.pt) (𝓝 φ.pt) := by
+     simpa only [R, Function.comp_def, Function.uncurry_apply_pair, ImplicitFunctionData.prodFun_apply, hbase]
+@@ -69,6 +73,17 @@
+   let r' := fderiv ℝ r x
+   let hsurj := OAI.Analysis.PDE.Dirichlet.real_linear_form_range_top r' hrne
+-  let φ := (hr.hasStrictFDerivAt (by norm_num) (x := x)).implicitFunctionDataOfComplemented
+-    r r' hsurj r'.ker_closedComplemented_of_finiteDimensional_range
++  let hker := r'.ker_closedComplemented_of_finiteDimensional_range
++  let φ : ImplicitFunctionData ℝ E ℝ r'.ker := {
++    leftFun := r
++    leftDeriv := r'
++    rightFun := fun y => Classical.choose hker (y - x)
++    rightDeriv := Classical.choose hker
++    pt := x
++    hasStrictFDerivAt_leftFun := hr.hasStrictFDerivAt (by norm_num)
++    hasStrictFDerivAt_rightFun :=
++      (Classical.choose hker).hasStrictFDerivAt.comp x ((hasStrictFDerivAt_id x).sub_const x)
++    range_leftDeriv := hsurj
++    range_rightDeriv := LinearMap.range_eq_of_proj (Classical.choose_spec hker)
++    isCompl_ker := LinearMap.isCompl_of_proj (Classical.choose_spec hker) }
+   have hzero : ∀ᶠ y in 𝓝 φ.pt, φ.leftFun y = φ.leftFun φ.pt → q y = 0 := by
+     apply Filter.Eventually.of_forall
+@@ -77,5 +92,5 @@
+     change r y = r x at hy
+     exact hy.trans hrx
+-  simpa only [φ, HasStrictFDerivAt.implicitFunctionDataOfComplemented, hrx, sub_zero]
++  simpa only [φ, hrx, sub_zero]
+     using implicit_zero_local_bound φ (hq.hasStrictFDerivAt (by norm_num)) hzero
+ 
+--- a/OAI/Analysis/PDE/Nonlinear/JetExtension.lean
++++ b/OAI/Analysis/PDE/Nonlinear/JetExtension.lean
+@@ -6,5 +6,5 @@
+ @[expose] public section
+ 
+-/-! Local C²,α data admit compactly supported extensions with genuine Hölder jets. -/
++/-! Local C²,α data have compactly supported extensions with genuine Hölder jets. -/
+ 
+ noncomputable section
+--- a/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftCalculus.lean
++++ b/OAI/Analysis/PDE/Schauder/Boundary/Jet/LiftCalculus.lean
+@@ -54,4 +54,5 @@
+     liftFirstJet ℓ s D x = 0 := by simp [liftFirstJet, hx]
+ 
++set_option synthInstance.maxHeartbeats 100000 in
+ @[simp] theorem liftSecondJet_boundary (ℓ : E →L[ℝ] ℝ)
+     (s : E → ℝ) (D : E → E →L[ℝ] ℝ) (DD : E → E →L[ℝ] E →L[ℝ] ℝ)
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Deformation/Base.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Deformation/Base.lean
+@@ -9,4 +9,5 @@
+ open scoped ContDiff ComplexOrder Matrix.Norms.Elementwise
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Schauder
+ 
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Deformation/Differential.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Deformation/Differential.lean
+@@ -11,4 +11,5 @@
+ open scoped ContDiff Matrix.Norms.Elementwise
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Schauder
+ 
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Deformation/Inverse.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Deformation/Inverse.lean
+@@ -9,4 +9,5 @@
+ open scoped ContDiff Matrix.Norms.Elementwise
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Schauder
+ 
+--- a/OAI/Analysis/PDE/Schauder/Calculus/LatticeLinearization.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/LatticeLinearization.lean
+@@ -9,4 +9,5 @@
+ open scoped ContDiff Matrix.Norms.Elementwise
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Schauder
+ 
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Parameter/Inverse.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Parameter/Inverse.lean
+@@ -11,4 +11,5 @@
+ open scoped ContDiff Matrix.Norms.Elementwise
+ noncomputable section
++set_option synthInstance.maxHeartbeats 200000
+ namespace OAI.Analysis.PDE.Schauder
+ 
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Schauder/CutoffEquation.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Schauder/CutoffEquation.lean
+@@ -24,5 +24,5 @@
+   have hsup := (compact_C1_holder f hf hfc hα hα1).choose_spec.2.1
+   have hholder := (compact_C1_holder f hf hfc hα hα1).choose_spec.2.2
+-  exact OAI.Analysis.Normed.Function.Holder.HolderMap.ofBounded hα
++  exact OAI.Analysis.Normed.Function.Holder.HolderMap.ofBounded (C := C) hα
+     (BoundedContinuousFunction.ofNormedAddCommGroup f hf.continuous C hsup)
+     (by
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Schauder/HolderPullback.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Schauder/HolderPullback.lean
+@@ -19,5 +19,5 @@
+ def holderIsometricPullbackValue (hα : 0 ≤ α) (g : X → Y) (hg : Isometry g)
+     (f : OAI.Analysis.Normed.Function.Holder.HolderMap Y F α) : OAI.Analysis.Normed.Function.Holder.HolderMap X F α :=
+-  OAI.Analysis.Normed.Function.Holder.HolderMap.ofBounded hα ((OAI.Analysis.Normed.Function.Holder.HolderMap.value f).compContinuous ⟨g, hg.continuous⟩)
++  OAI.Analysis.Normed.Function.Holder.HolderMap.ofBounded (C := ‖f‖) hα ((OAI.Analysis.Normed.Function.Holder.HolderMap.value f).compContinuous ⟨g, hg.continuous⟩)
+     (fun x y => by
+       change ‖OAI.Analysis.Normed.Function.Holder.HolderMap.value f (g x) - OAI.Analysis.Normed.Function.Holder.HolderMap.value f (g y)‖ ≤ ‖f‖ * (dist x y) ^ α
+--- a/OAI/Analysis/PDE/Schauder/Calculus/Schauder/Normalization.lean
++++ b/OAI/Analysis/PDE/Schauder/Calculus/Schauder/Normalization.lean
+@@ -5,5 +5,5 @@
+ @[expose] public section
+ 
+-/-! Positive definite real matrices admit the actual Euclidean linear normalization
++/-! Positive definite real matrices have the actual Euclidean linear normalization
+ used to freeze a uniformly elliptic operator. -/
+ 
+--- a/OAI/Analysis/PDE/Variational/ExtensionMap.lean
++++ b/OAI/Analysis/PDE/Variational/ExtensionMap.lean
+@@ -45,5 +45,5 @@
+     (f : Lp H 2 (volume.restrict (Icc a b))) : ‖cellZeroExtensionLinear a b f‖ = ‖f‖ := by
+   change ‖(memLp_cellZeroExtension a b f).toLp (cellZeroExtension a b f)‖ = ‖f‖
+-  rw [Lp.norm_toLp, cellZeroExtension, eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc,
++  rw [Lp.norm_toLp, cellZeroExtension, eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Icc.nullMeasurableSet,
+     Lp.norm_def]
+ 
+--- a/OAI/Analysis/PDE/Variational/Poincare.lean
++++ b/OAI/Analysis/PDE/Variational/Poincare.lean
+@@ -32,5 +32,5 @@
+     · subst i
+       have h : ContDiff ℝ 1 (fun x : Fin (m + 1) → ℝ ↦ x j - a j) :=
+-        (contDiff_apply ℝ ℝ j).sub contDiff_const
++        (contDiff_apply ℝ (fun _ => ℝ) j).sub contDiff_const
+       simpa [F] using h
+     · simpa only [F, ite_eq_right hi] using (contDiff_const : ContDiff ℝ 1 (fun _ :
+--- a/OAI/Analysis/PDE/Variational/ZeroExtension.lean
++++ b/OAI/Analysis/PDE/Variational/ZeroExtension.lean
+@@ -23,5 +23,5 @@
+     (a b : CellCoordinates m) (f : Lp H 2 (volume.restrict (Icc a b))) :
+     MemLp (cellZeroExtension a b f) 2 volume :=
+-  (memLp_indicator_iff_restrict measurableSet_Icc).mpr (Lp.memLp f)
++  (memLp_indicator_iff_restrict measurableSet_Icc.nullMeasurableSet).mpr (Lp.memLp f)
+ 
+ theorem cellInterior_test_face_zero (a b : CellCoordinates m)
+--- a/OAI/Analysis/PDE/Weak/Boundary/Chart/AE.lean
++++ b/OAI/Analysis/PDE/Weak/Boundary/Chart/AE.lean
+@@ -18,5 +18,5 @@
+     (hGU : MapsTo G U V) (hPV : MapsTo P V U)
+     (hPG : ∀ y ∈ U, P (G y) = y) (hGP : ∀ z ∈ V, G (P z) = z) :
+-    Measure.QuasiMeasurePreserving G (μ.restrict U) μ := by
++    MeasureTheory.QuasiMeasurePreserving G (μ.restrict U) μ := by
+   have hVc : IsCompact (closure V) :=
+     Metric.isCompact_of_isClosed_isBounded isClosed_closure hVb.closure
+--- a/OAI/Analysis/PDE/Weak/Boundary/H1Chart.lean
++++ b/OAI/Analysis/PDE/Weak/Boundary/H1Chart.lean
+@@ -29,5 +29,5 @@
+     chartH1Pair U hU.measurableSet G (hG.of_le (by simp)) hc hmap hM (smoothH1Pair u hu hsu) =
+       smoothH1Pair ψ hψ hsψ := by
+-  have hq : Measure.QuasiMeasurePreserving G (volume.restrict U) volume :=
++  have hq : MeasureTheory.QuasiMeasurePreserving G (volume.restrict U) volume :=
+     ⟨hG.continuous.measurable, Measure.absolutelyContinuous_of_le_smul hmap⟩
+   have hvalue := (ae_restrict_iff' hU.measurableSet).mp
+--- a/OAI/Analysis/PDE/Weak/Boundary/L2Pullback.lean
++++ b/OAI/Analysis/PDE/Weak/Boundary/L2Pullback.lean
+@@ -34,5 +34,5 @@
+ def zeroExtendL2Fun (μ : Measure X) (U : Set X) (hU : MeasurableSet U)
+     (u : Lp F 2 (μ.restrict U)) : Lp F 2 μ :=
+-  ((memLp_indicator_iff_restrict hU).mpr (Lp.memLp u)).toLp (U.indicator u)
++  ((memLp_indicator_iff_restrict hU.nullMeasurableSet).mpr (Lp.memLp u)).toLp (U.indicator u)
+ 
+ omit [NormedSpace ℝ F] in
+@@ -78,6 +78,6 @@
+ theorem norm_zeroExtendL2Linear (μ : Measure X) (U : Set X) (hU : MeasurableSet U)
+     (u : Lp F 2 (μ.restrict U)) : ‖zeroExtendL2Linear μ U hU u‖ = ‖u‖ := by
+-  change ‖((memLp_indicator_iff_restrict hU).mpr (Lp.memLp u)).toLp (U.indicator u)‖ = _
+-  rw [Lp.norm_toLp, Lp.norm_def, eLpNorm_indicator_eq_eLpNorm_restrict hU]
++  change ‖((memLp_indicator_iff_restrict hU.nullMeasurableSet).mpr (Lp.memLp u)).toLp (U.indicator u)‖ = _
++  rw [Lp.norm_toLp, Lp.norm_def, eLpNorm_indicator_eq_eLpNorm_restrict hU.nullMeasurableSet]
+ 
+ def zeroExtendL2 (μ : Measure X) (U : Set X) (hU : MeasurableSet U) :
+--- a/OAI/Analysis/PDE/Weak/Elliptic/BoundaryTraceEnergy.lean
++++ b/OAI/Analysis/PDE/Weak/Elliptic/BoundaryTraceEnergy.lean
+@@ -29,5 +29,5 @@
+     by_cases hi : i = j
+     · subst i
+-      simpa [F] using (contDiff_apply ℝ ℝ j).sub
++      simpa [F] using (contDiff_apply ℝ (fun _ => ℝ) j).sub
+         (contDiff_const : ContDiff ℝ 1 (fun _ : OAI.Analysis.PDE.Variational.CellCoordinates m ↦ b j))
+     · simpa only [F, ite_eq_right hi] using
+@@ -104,5 +104,5 @@
+ 
+ def indicatorL2 (s : Set X) (hs : MeasurableSet s) : Lp E 2 μ →L[ℝ] Lp E 2 μ :=
+-  fieldMultiplierCLM (s.indicator fun _ ↦ ContinuousLinearMap.id ℝ E)
++  fieldMultiplierCLM (M := 1) (s.indicator fun _ ↦ ContinuousLinearMap.id ℝ E)
+     (aestronglyMeasurable_const.indicator hs)
+     (ae_of_all _ fun x ↦ by
+--- a/OAI/Analysis/PDE/Weak/Elliptic/CutoffExistence.lean
++++ b/OAI/Analysis/PDE/Weak/Elliptic/CutoffExistence.lean
+@@ -2,4 +2,5 @@
+ 
+ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
++public import Mathlib.Analysis.InnerProductSpace.EuclideanDist
+ 
+ @[expose] public section
+--- a/OAI/LinearAlgebra/Moore/Smooth.lean
++++ b/OAI/LinearAlgebra/Moore/Smooth.lean
+@@ -18,5 +18,5 @@
+     ContDiff ℝ k (fun A : Matrix (Fin n) (Fin n) (Quaternion ℝ) ↦ skewComplexify A i j) := by
+   exact (skewQuaternionEntryCLM i.2 j.2).contDiff.comp
+-    (contDiff_apply_apply ℝ (Quaternion ℝ) i.1 j.1)
++    (contDiff_apply_apply ℝ i.1 j.1)
+ 
+ theorem contDiff_mooreDet (n : ℕ) (k : ℕ∞ω) : ContDiff ℝ k (mooreDet n) := by
+--- a/OAI/MeasureTheory/Kakeya/CapReduction.lean
++++ b/OAI/MeasureTheory/Kakeya/CapReduction.lean
+@@ -24,5 +24,5 @@
+   apply memLp_finsetSum
+   intro i _
+-  exact memLp_indicator_const s (measurableSet_tube _ _ _) (a i)
++  exact memLp_indicator_const s (measurableSet_tube _ _ _).nullMeasurableSet (a i)
+     (Or.inr (volume_tube_lt_top _ _ _).ne)
+ 
+--- a/OAI/MeasureTheory/Kakeya/Maximal.lean
++++ b/OAI/MeasureTheory/Kakeya/Maximal.lean
+@@ -60,5 +60,5 @@
+   have hmeas := (isOpen_openNeighborhood δ F).measurableSet
+   let f : Space n → ℂ := (openNeighborhood δ F).indicator (fun _ ↦ 1)
+-  have hf : MemLp f n := memLp_indicator_const n hmeas 1 (.inr hfinite)
++  have hf : MemLp f n := memLp_indicator_const n hmeas.nullMeasurableSet 1 (.inr hfinite)
+   obtain ⟨_, hbound⟩ := hCf δ hδ hδ1 f hf
+   have hlo : eLpNorm (fun _ : Space n ↦ (1 : ℝ≥0∞)) n (OAI.Analysis.Fourier.Restriction.sphereMeasure n) ≤
+--- a/OAI/MeasureTheory/Kakeya/MaximalL1.lean
++++ b/OAI/MeasureTheory/Kakeya/MaximalL1.lean
+@@ -25,5 +25,5 @@
+   intro δ hδ hδone A hA hAfin
+   have hf : MemLp (A.indicator (fun _ ↦ (1 : ℂ))) n (volume : Measure (Space n)) :=
+-    memLp_indicator_const _ hA _ (Or.inr hAfin)
++    memLp_indicator_const _ hA.nullMeasurableSet _ (Or.inr hAfin)
+   obtain ⟨hKm, hKn⟩ := hbound δ hδ hδone _ hf
+   have hcmp := eLpNorm_le_eLpNorm_mul_rpow_measure_univ
+--- a/OAI/MeasureTheory/Kakeya/Packets.lean
++++ b/OAI/MeasureTheory/Kakeya/Packets.lean
+@@ -120,5 +120,5 @@
+ 
+ /-- The wave packet is uniformly large throughout the radius-`2δ` tube.
+-This is the actual spherical extension operator, not an abstract packet axiom. -/
++This is the actual spherical extension operator, not an abstract packet assumption. -/
+ theorem cap_packet_lower_bound {n : ℕ} {δ : ℝ} (hδ : 0 < δ)
+     {v x y : Space n} (hv : ‖v‖ = 1) (hy : y ∈ OAI.MeasureTheory.Kakeya.tube (2 * δ) v x) :

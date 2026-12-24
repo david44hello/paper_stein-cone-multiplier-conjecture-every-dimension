@@ -1,0 +1,28 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "ConeMultiplier.theorem_1_1_sufficiency",
+    "ConeMultiplier.theorem_1_1_necessity",
+    "ConeMultiplier.theorem_1_2_law",
+    "ConeMultiplier.theorem_1_2_bounded_iff",
+    "ConeMultiplier.theorem_1_2_extension",
+    "ConeMultiplier.maxOp_measurable",
+    "ConeMultiplier.canonicalFamily_measurable",
+    "ConeMultiplier.theorem_1_2_sharp",
+    "ConeMultiplier.existsUnique_slabProjection",
+    "ConeMultiplier.theorem_1_3_bound",
+    "ConeMultiplier.theorem_1_3_convergence",
+    "ConeMultiplier.proposition_5_2",
+    "ConeMultiplier.theorem_1_4",
+    "ConeMultiplier.conjecture_1_convergence_false",
+    "ConeMultiplier.conjecture_1_boundedness_false"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
